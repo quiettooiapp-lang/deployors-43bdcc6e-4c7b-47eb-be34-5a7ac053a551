@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمصة البن الذهبي</title>
+    <style>
+        :root {
+            --bg: #FBF6EE;
+            --surface: #FFFFFF;
+            --text: #3B2A20;
+            --muted: #7A6555;
+            --accent: #C8553D;
+            --accent-ink: #FFFFFF;
+            --line: rgba(59, 42, 32, 0.1);
+            --radius: 18px;
+            --space: clamp(1rem, 2.5vw, 1.5rem);
+            --section: clamp(3.5rem, 8vw, 6.5rem);
+            --shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px -12px rgba(0,0,0,.18);
+            --font: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; }
+        body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        
+        .container { width: min(1160px, 100% - 2*var(--space)); margin-inline: auto; }
+        section { padding-block: var(--section); }
+        
+        h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.12; font-weight: 800; margin-bottom: 1rem; }
+        h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.2; font-weight: 700; margin-bottom: 2rem; text-align: center; }
+        
+        .eyebrow { font-size: .8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem; }
+        .lead { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 56ch; margin-bottom: 2rem; }
+        
+        .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.5rem; border-radius: 999px; border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; font-size: 1rem; }
+        .btn-primary { background: var(--accent); color: var(--accent-ink); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .btn-ghost { border-color: var(--line); background: transparent; color: var(--text); }
+        .btn-ghost:hover { background: rgba(0,0,0,0.03); }
+
+        .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space); transition: transform .25s, box-shadow .25s; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        
+        header.site { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); padding-block: 1rem; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+        .logo svg { width: 32px; height: 32px; fill: var(--accent); }
+        
+        nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; }
+        nav a { text-decoration: none; color: var(--text); font-weight: 500; transition: color .2s; }
+        nav a:hover { color: var(--accent); }
+        
+        @media (max-width: 768px) {
+            nav ul { display: none; } /* Simplified for mobile */
+        }
+
+        /* Hero Section */
+        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: 80vh; padding-top: 4rem; }
+        .hero-art { display: flex; justify-content: center; align-items: center; }
+        .hero-art svg { width: 100%; max-width: 400px; height: auto; filter: drop-shadow(0 20px 40px rgba(60,40,20,0.15)); }
+        
+        /* Steam Animation */
+        .steam { animation: steam-rise 3s infinite linear; opacity: 0; }
+        .steam:nth-child(2) { animation-delay: 1s; }
+        .steam:nth-child(3) { animation-delay: 2s; }
+        @keyframes steam-rise {
+            0% { transform: translateY(0) scale(0.9); opacity: 0; }
+            30% { opacity: 0.6; }
+            100% { transform: translateY(-40px) scale(1.1); opacity: 0; }
+        }
+
+        /* Menu Tabs */
+        .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--muted); cursor: pointer; padding: 0.5rem 1rem; border-radius: 999px; transition: all .2s; }
+        .tab-btn.active { background: var(--text); color: var(--bg); }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .menu-item { display: flex; flex-direction: column; gap: 0.5rem; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 0.5rem; }
+        .item-name { font-weight: 700; font-size: 1.1rem; }
+        .item-price { font-weight: 600; color: var(--accent); }
+        .item-desc { font-size: 0.9rem; color: var(--muted); margin: 0; }
+        
+        /* Daily Special */
+        .special-banner { background: var(--text); color: var(--bg); border-radius: var(--radius); padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+        .special-text h3 { font-size: 2rem; margin: 0 0 1rem 0; color: var(--accent); }
+        .special-img { display: flex; justify-content: center; }
+        .special-img svg { width: 100%; max-width: 250px; }
+
+        /* Form */
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-input { width: 100%; padding: 0.8rem; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; background: var(--surface); }
+        .form-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+        /* Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+        .reveal.in { opacity: 1; transform: none; }
+        
+        footer { background: var(--text); color: var(--bg); padding: 3rem 0; text-align: center; margin-top: 4rem; }
+        footer p { opacity: 0.7; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2rem; min-height: auto; }
+            .hero-art { order: -1; margin-bottom: 1rem; }
+            .special-banner { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="site">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <!-- Logo SVG: Geometric Coffee Bean -->
+                <svg viewBox="0 0 48 48">
+                    <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm0 36c-8.84 0-16-7.16-16-16S15.16 8 24 8s16 7.16 16 16-7.16 16-16 16z" fill="none"/>
+                    <path d="M24 8c-6 0-10 6-10 12s4 12 10 12 10-6 10-12S30 8 24 8zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" fill="currentColor"/>
+                    <path d="M24 12v24M16 20l8-8 8 8" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                البن الذهبي
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#menu">القائمة</a></li>
+                    <li><a href="#special">المميز</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="container hero reveal">
+        <div class="hero-content">
+            <span class="eyebrow">محمصة ومقهى</span>
+            <h1>قهوتنا تبدأ<br>من الحبة الأولى</h1>
+            <p class="lead">نختار أجود حبوب البن من المزارع المستدامة، ونحمصها بعناية في مقرنا لنقدم لك تجربة طعم لا تُنسى.</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#menu" class="btn btn-primary">تصفح القائمة</a>
+                <a href="#contact" class="btn btn-ghost">احجز طاولة</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <!-- Custom Coffee SVG Art -->
+            <svg viewBox="0 0 320 300" role="img" aria-label="رسم توضيحي لكوب قهوة">
+                <ellipse cx="160" cy="278" rx="124" ry="12" style="fill:var(--text)" opacity=".1"/>
+                <path class="steam" d="M130 84c-10-16 10-22 0-40M160 80c-10-16 10-22 0-40M190 84c-10-16 10-22 0-40" fill="none" style="stroke:var(--muted)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+                <path d="M70 118h180v50a90 90 0 0 1-180 0z" style="fill:var(--accent)"/>
+                <path d="M70 118h60v50a90 90 0 0 0 30 67a90 90 0 0 1-90-67z" fill="#fff" opacity=".14"/>
+                <path d="M250 134h14a30 30 0 0 1 0 60h-22" fill="none" style="stroke:var(--accent)" stroke-width="15" stroke-linecap="round"/>
+                <ellipse cx="160" cy="118" rx="90" ry="19" style="fill:var(--text)"/>
+                <ellipse cx="160" cy="120" rx="75" ry="12" fill="#6b4226"/>
+                <path d="M144 120c8-9 24-9 32 0-8 7-24 7-32 0z" fill="#f4e3c8"/>
+                <rect x="56" y="258" width="208" height="12" rx="6" style="fill:var(--text)" opacity=".85"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Daily Special -->
+    <section id="special" class="container reveal">
+        <div class="special-banner">
+            <div class="special-text">
+                <span class="eyebrow" style="color:var(--accent)">عرض اليوم</span>
+                <h3>آيس لاتو بالكراميل المملح</h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.9;">مزيج مثالي من الإسبريسو الغني والحليب البارد مع لمسة من الكراميل المحمص المملح. متوفر بكميات محدودة طوال اليوم.</p>
+                <button class="btn btn-primary" onclick="alert('تمت إضافة العرض إلى الطلب التجريبي')">أضف للطلب</button>
+            </div>
+            <div class="special-img">
+                <svg viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.1)"/>
+                    <path d="M60 60h80v80a40 40 0 0 1-80 0z" fill="#fff" opacity="0.9"/>
+                    <path d="M140 80h10a20 20 0 0 1 0 40h-15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+                    <rect x="50" y="140" width="100" height="10" rx="5" fill="#fff" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="container reveal">
+        <h2>قائمتنا</h2>
+        <div class="tabs">
+            <button class="tab-btn active" data-target="hot">ساخن</button>
+            <button class="tab-btn" data-target="cold">بارد</button>
+            <button class="tab-btn" data-target="bakery">مخبوزات</button>
+        </div>
+        <div class="menu-grid" id="menu-container">
+            <!-- Items injected via JS -->
+        </div>
+    </section>
+
+    <!-- Contact / Booking -->
+    <section id="contact" class="container reveal" style="max-width: 600px;">
+        <h2>احجز طاولتك</h2>
+        <p class="lead" style="margin-left: auto; margin-right: auto;">للاحتياجات الخاصة أو لضمان وجود مكان لك، يرجى ملء النموذج التالي.</p>
+        <form id="booking-form" onsubmit="handleBooking(event)">
+            <div class="form-group">
+                <label class="form-label" for="name">الاسم</label>
+                <input type="text" id="name" class="form-input" required placeholder="اسمك الكريم">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="phone">رقم الجوال</label>
+                <input type="tel" id="phone" class="form-input" required placeholder="05xxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="guests">عدد الأشخاص</label>
+                <select id="guests" class="form-input">
+                    <option value="1">شخص واحد</option>
+                    <option value="2">شخصان</option>
+                    <option value="3">3 أشخاص</option>
+                    <option value="4">4+ أشخاص</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">تأكيد الحجز</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div style="margin-bottom: 1rem;">
+                 <svg viewBox="0 0 48 48" style="width: 40px; height: 40px; fill: var(--accent);">
+                    <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm0 36c-8.84 0-16-7.16-16-16S15.16 8 24 8s16 7.16 16 16-7.16 16-16 16z" fill="none"/>
+                    <path d="M24 8c-6 0-10 6-10 12s4 12 10 12 10-6 10-12S30 8 24 8zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" fill="currentColor"/>
+                    <path d="M24 12v24M16 20l8-8 8 8" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p>© 2023 محمصة البن الذهبي. جميع الحقوق محفوظة.</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;">صنع بواسطة Deployors</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data
+        const menuItems = [
+            { id: 1, cat: 'hot', name: 'إسبريسو دوبلي', price: '١٢ ر.س', desc: 'جرعة مركزة من الطاقة والنكهة' },
+            { id: 2, cat: 'hot', name: 'كابتشينو إيطالي', price: '١٨ ر.س', desc: 'إسبريسو وحليب رغوي ومسحوق كاكاو' },
+            { id: 3, cat: 'hot', name: 'موكا شوكولاتة', price: '٢٠ ر.س', desc: 'مزيج الشوكولاتة الفاخرة مع القهوة' },
+            { id: 4, cat: 'cold', name: 'كولد برو ١٢ ساعة', price: '٢٢ ر.س', desc: 'قهوة مستخلصة على البارد للنكهة النقية' },
+            { id: 5, cat: 'cold', name: 'آيس أمريكانو', price: '١٥ ر.س', desc: 'ثلج وإسبريسو نقي ومنعش' },
+            { id: 6, cat: 'bakery', name: 'كرواسون زبدة', price: '١٠ ر.س', desc: 'مخبوز طازج كل صباح' },
+            { id: 7, cat: 'bakery', name: 'بانيتوني', price: '١٤ ر.س', desc: 'حلوى إيطالية مجففة قليلاً' }
+        ];
+
+        // Render Menu
+        function renderMenu(category) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            
+            const filtered = menuItems.filter(item => item.cat === category);
+            
+            filtered.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'card menu-item';
+                div.innerHTML = `
+                    <div class="item-header">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-price">${item.price}</span>
+                    </div>
+                    <p class="item-desc">${item.desc}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Tabs Logic
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenu(btn.dataset.target);
+            });
+        });
+
+        // Initial Render
+        renderMenu('hot');
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('in');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form Handling
+        async function handleBooking(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = 'جاري الحجز...';
+
+            try {
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const guests = document.getElementById('guests').value;
+
+                // Using Deployors API for saving data
+                await Deployors.save("bookings", {
+                    name: name,
+                    phone: phone,
+                    guests: guests,
+                    date: new Date().toISOString()
+                });
+
+                alert('تم استلام طلب الحجز بنجاح! سنتواصل معك قريباً.');
+                e.target.reset();
+            } catch (err) {
+                alert('حدث خطأ أثناء الحجز: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = originalText;
+            }
+        }
+    </script>
+</body>
+</html>
