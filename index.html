@@ -1,437 +1,216 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محمصة البن الذهبي</title>
-    <style>
-        :root {
-            --bg: #FBF6EE;
-            --surface: #FFFFFF;
-            --text: #3B2A20;
-            --muted: #7A6555;
-            --accent: #C8553D;
-            --accent-ink: #FFFFFF;
-            --line: rgba(59, 42, 32, 0.1);
-            --radius: 18px;
-            --space: clamp(1rem, 2.5vw, 1.5rem);
-            --section: clamp(3.5rem, 8vw, 6.5rem);
-            --shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px -12px rgba(0,0,0,.18);
-            --font: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
-        }
-
-        * { box-sizing: border-box; margin: 0; }
-        body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-        
-        .container { width: min(1160px, 100% - 2*var(--space)); margin-inline: auto; }
-        section { padding-block: var(--section); }
-        
-        h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.12; font-weight: 800; margin-bottom: 1rem; }
-        h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.2; font-weight: 700; margin-bottom: 2rem; text-align: center; }
-        
-        .eyebrow { font-size: .8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 0.5rem; }
-        .lead { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 56ch; margin-bottom: 2rem; }
-        
-        .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.5rem; border-radius: 999px; border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; font-size: 1rem; }
-        .btn-primary { background: var(--accent); color: var(--accent-ink); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-        .btn-ghost { border-color: var(--line); background: transparent; color: var(--text); }
-        .btn-ghost:hover { background: rgba(0,0,0,0.03); }
-
-        header.site { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); padding-block: 1rem; }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
-        .logo svg { width: 32px; height: 32px; fill: var(--accent); }
-        
-        @media (max-width: 768px) {
-            nav ul { display: none; } /* Simplified for mobile */
-        }
-
-        /* Hero Section */
-        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: 80vh; padding-top: 4rem; }
-        .hero-art { display: flex; justify-content: center; align-items: center; }
-        .hero-art svg { width: 100%; max-width: 400px; height: auto; filter: drop-shadow(0 20px 40px rgba(60,40,20,0.15)); }
-        
-        /* Steam Animation */
-        .steam { animation: steam-rise 3s infinite linear; opacity: 0; }
-        .steam:nth-child(2) { animation-delay: 1s; }
-        .steam:nth-child(3) { animation-delay: 2s; }
-        @keyframes steam-rise {
-            0% { transform: translateY(0) scale(0.9); opacity: 0; }
-            30% { opacity: 0.6; }
-            100% { transform: translateY(-40px) scale(1.1); opacity: 0; }
-        }
-
-        /* Menu Tabs */
-        .tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-        .tab-btn { background: none; border: none; font-family: inherit; font-size: 1rem; font-weight: 600; color: var(--muted); cursor: pointer; padding: 0.5rem 1rem; border-radius: 999px; transition: all .2s; }
-        .tab-btn.active { background: var(--text); color: var(--bg); }
-        
-        /* Enhanced Menu Grid */
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .menu-item { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 1rem; 
-            cursor: pointer; 
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-        .menu-item:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-            border-color: var(--accent);
-        }
-        .item-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--bg);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .item-header { display: flex; justify-content: space-between; align-items: baseline; }
-        .item-name { font-weight: 700; font-size: 1.2rem; color: var(--text); }
-        .item-price { font-weight: 600; color: var(--accent); font-size: 1.1rem; }
-        .item-desc { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.5; }
-        .view-details {
-            margin-top: auto;
-            font-size: 0.9rem;
-            color: var(--accent);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Daily Special */
-        .special-banner { background: var(--text); color: var(--bg); border-radius: var(--radius); padding: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
-        .special-text h3 { font-size: 2rem; margin: 0 0 1rem 0; color: var(--accent); }
-        .special-img { display: flex; justify-content: center; }
-        .special-img svg { width: 100%; max-width: 250px; }
-
-        /* Form */
-        .form-group { margin-bottom: 1rem; }
-        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
-        .form-input { width: 100%; padding: 0.8rem; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; background: var(--surface); }
-        .form-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content {
-            background: var(--bg);
-            border-radius: var(--radius);
-            padding: 2rem;
-            width: 90%;
-            max-width: 500px;
-            position: relative;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-        }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-        .close-modal {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--muted);
-        }
-        .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
-        .modal-price { font-size: 1.2rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-        .modal-desc { color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
-        .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; }
-
-        /* Reveal Animation */
-        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
-        .reveal.in { opacity: 1; transform: none; }
-        
-        footer { background: var(--text); color: var(--bg); padding: 3rem 0; text-align: center; margin-top: 4rem; }
-        footer p { opacity: 0.7; font-size: 0.9rem; }
-
-        @media (max-width: 768px) {
-            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2rem; min-height: auto; }
-            .hero-art { order: -1; margin-bottom: 1rem; }
-            .special-banner { grid-template-columns: 1fr; text-align: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمصة البن الذهبي</title>
+<style>
+:root{--bg:#fbf6ee;--surface:#fff;--text:#3b2a20;--muted:#715d50;--accent:#c8553d;--line:rgba(59,42,32,.14);--shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px -12px rgba(0,0,0,.18);--space:clamp(1rem,2.5vw,1.5rem);--section:clamp(3.5rem,8vw,6.5rem)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}.container{width:min(1160px,100% - 2*var(--space));margin-inline:auto}section{padding-block:var(--section)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.3;margin-bottom:1rem}h2{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.35;margin-bottom:2rem;text-align:center}.eyebrow{font-size:.85rem;font-weight:700;color:var(--accent);display:block;margin-bottom:.5rem}.lead{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);max-width:56ch;margin-bottom:2rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.75rem 1.4rem;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btn-ghost{border-color:var(--line);background:transparent;color:var(--text)}.btn-ghost:hover{background:rgba(59,42,32,.06)}button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.97);border-bottom:1px solid var(--line)}.nav-container{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.logo{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;white-space:nowrap}.logo svg{width:32px;height:32px;color:var(--accent)}nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:.25rem}nav a{display:flex;align-items:center;min-height:44px;padding:.55rem 1rem;border-radius:999px;color:var(--text);text-decoration:none;font-weight:600;transition:background .2s,color .2s}nav a:hover,nav a:focus-visible{background:#f2e7dc;color:var(--accent)}.nav-toggle{display:none;min-height:44px;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;padding-block:4rem}.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}.hero-art{display:flex;justify-content:center;align-items:center}.hero-art svg{width:100%;max-width:400px;height:auto;filter:drop-shadow(0 20px 25px rgba(60,40,20,.14))}.steam{animation:steam 3s infinite ease-in-out}@keyframes steam{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:.8}}
+.special-banner{background:var(--text);color:var(--bg);border-radius:18px;padding:clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}.special-text h3{font-size:2rem;margin:0 0 1rem;color:#ed9b87}.special-text p{margin-bottom:1.5rem}.special-img{display:flex;justify-content:center}.special-img svg{width:100%;max-width:250px}
+.tabs{display:flex;justify-content:center;gap:.75rem;margin-bottom:2rem;flex-wrap:wrap}.tab-btn{background:transparent;border:1px solid var(--line);font:inherit;font-weight:700;color:var(--muted);cursor:pointer;min-height:44px;padding:.5rem 1rem;border-radius:999px;transition:background .2s,color .2s}.tab-btn:hover{background:#efe4d8}.tab-btn.active{background:var(--text);color:var(--bg)}.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.5rem}.menu-item{display:flex;flex-direction:column;gap:.75rem;text-align:right;color:var(--text);font:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;transition:transform .25s,box-shadow .25s,border-color .25s}.menu-item:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}.item-icon{width:60px;height:60px;background:var(--bg);border-radius:50%;display:grid;place-items:center;color:var(--accent)}.item-icon svg{width:32px;height:32px}.item-name{font-weight:700;font-size:1.2rem}.item-price{font-weight:600;color:var(--accent);font-size:.9rem}.item-desc{font-size:.95rem;color:var(--muted);margin:0}.view-details{margin-top:auto;color:var(--accent);font-weight:700}.empty{padding:1.5rem;background:#fff;border:1px solid var(--line);border-radius:18px;color:var(--muted}
+.order-box{margin-top:2rem;border:1px solid var(--line);border-radius:18px;background:#fff;padding:1.5rem}.order-box h3{margin:0 0 .5rem}.order-list{padding-inline-start:1.5rem}.order-list li{margin:.5rem 0}.remove{font:inherit;color:var(--accent);border:0;background:transparent;text-decoration:underline;cursor:pointer;margin-inline-start:.5rem}
+.contact{max-width:600px}.contact .lead{margin-inline:auto}.form-group{margin-bottom:1rem}.form-label{display:block;margin-bottom:.5rem;font-weight:700}.form-input{width:100%;min-height:48px;padding:.8rem;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--text);background:var(--surface)}.form-input:focus{outline:2px solid var(--accent)}.form-message{margin-top:1rem;color:var(--muted)}.full{width:100%}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--text);padding:2rem;width:min(90%,500px);box-shadow:var(--shadow)}dialog::backdrop{background:rgba(34,24,18,.55)}.modal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}.close-modal{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:1.5rem;color:var(--text);cursor:pointer}.modal-title{font-size:1.5rem;margin:.5rem 0}.modal-price{color:var(--accent);font-weight:700}.modal-desc{color:var(--muted);margin:1rem 0 1.5rem}.modal-actions{display:flex;gap:1rem;flex-wrap:wrap}
+footer{background:var(--text);color:var(--bg);padding:3rem 0;margin-top:4rem}footer .logo{color:var(--bg)}.footer-inner{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}footer p{margin:.6rem 0;color:#e1d3c7}footer a:not(.logo){color:var(--bg)}.footer-links{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:768px){.nav-container{position:relative;flex-wrap:wrap;padding-block:.7rem}.nav-toggle{display:inline-flex;align-items:center}.nav-container nav{width:100%}.js .nav-container nav[hidden]{display:none}.nav-container nav ul{align-items:stretch;flex-direction:column;padding-bottom:.5rem}.nav-container nav a{border-radius:10px}.hero{grid-template-columns:1fr;text-align:center;padding-block:2.5rem}.hero-actions{justify-content:center}.hero-art{order:-1}.hero-art svg{max-height:300px;width:auto;max-width:100%}.special-banner{grid-template-columns:1fr;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<header class="site">
+  <div class="container nav-container">
+    <a href="#home" class="logo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-6 0-10 6-10 12s4 12 10 12 10-6 10-12S30 8 24 8zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" fill="currentColor"/><path d="M24 12v24M16 20l8-8 8 8" stroke="#fbf6ee" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      البن الذهبي
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+    <nav id="site-nav" aria-label="التنقل الرئيسي">
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#special">المميز</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <!-- Header -->
-    <header class="site">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <!-- Logo SVG: Geometric Coffee Bean -->
-                <svg viewBox="0 0 48 48">
-                    <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm0 36c-8.84 0-16-7.16-16-16S15.16 8 24 8s16 7.16 16 16-7.16 16-16 16z" fill="none"/>
-                    <path d="M24 8c-6 0-10 6-10 12s4 12 10 12 10-6 10-12S30 8 24 8zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" fill="currentColor"/>
-                    <path d="M24 12v24M16 20l8-8 8 8" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/>
-                </svg>
-                البن الذهبي
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="#home">الرئيسية</a></li>
-                    <li><a href="#menu">القائمة</a></li>
-                    <li><a href="#special">المميز</a></li>
-                    <li><a href="#contact">تواصل معنا</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<main>
+<section id="home" class="container hero">
+  <div>
+    <span class="eyebrow">محمصة ومقهى</span>
+    <h1>قهوتنا تبدأ<br>من الحبة الأولى</h1>
+    <p class="lead">نختار حبوب البن ونحمصها بعناية لنقدم لك تجربة قهوة مميزة.</p>
+    <div class="hero-actions"><a href="#menu" class="btn btn-primary">تصفح القائمة</a><a href="#contact" class="btn btn-ghost">احجز طاولة</a></div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 320 300" role="img" aria-label="رسم توضيحي لكوب قهوة">
+      <ellipse cx="160" cy="278" rx="124" ry="12" fill="#3b2a20" opacity=".1"/>
+      <path class="steam" d="M130 84c-10-16 10-22 0-40M160 80c-10-16 10-22 0-40M190 84c-10-16 10-22 0-40" fill="none" stroke="#715d50" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 118h180v50a90 90 0 0 1-180 0z" fill="#c8553d"/><path d="M70 118h60v50a90 90 0 0 0 30 67a90 90 0 0 1-90-67z" fill="#fff" opacity=".14"/>
+      <path d="M250 134h14a30 30 0 0 1 0 60h-22" fill="none" stroke="#c8553d" stroke-width="15" stroke-linecap="round"/><ellipse cx="160" cy="118" rx="90" ry="19" fill="#3b2a20"/><ellipse cx="160" cy="120" rx="75" ry="12" fill="#6b4226"/><path d="M144 120c8-9 24-9 32 0-8 7-24 7-32 0z" fill="#f4e3c8"/><rect x="56" y="258" width="208" height="12" rx="6" fill="#3b2a20"/>
+    </svg>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="container hero reveal">
-        <div class="hero-content">
-            <span class="eyebrow">محمصة ومقهى</span>
-            <h1>قهوتنا تبدأ<br>من الحبة الأولى</h1>
-            <p class="lead">نختار أجود حبوب البن من المزارع المستدامة، ونحمصها بعناية في مقرنا لنقدم لك تجربة طعم لا تُنسى.</p>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="#menu" class="btn btn-primary">تصفح القائمة</a>
-                <a href="#contact" class="btn btn-ghost">احجز طاولة</a>
-            </div>
-        </div>
-        <div class="hero-art">
-            <!-- Custom Coffee SVG Art -->
-            <svg viewBox="0 0 320 300" role="img" aria-label="رسم توضيحي لكوب قهوة">
-                <ellipse cx="160" cy="278" rx="124" ry="12" style="fill:var(--text)" opacity=".1"/>
-                <path class="steam" d="M130 84c-10-16 10-22 0-40M160 80c-10-16 10-22 0-40M190 84c-10-16 10-22 0-40" fill="none" style="stroke:var(--muted)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-                <path d="M70 118h180v50a90 90 0 0 1-180 0z" style="fill:var(--accent)"/>
-                <path d="M70 118h60v50a90 90 0 0 0 30 67a90 90 0 0 1-90-67z" fill="#fff" opacity=".14"/>
-                <path d="M250 134h14a30 30 0 0 1 0 60h-22" fill="none" style="stroke:var(--accent)" stroke-width="15" stroke-linecap="round"/>
-                <ellipse cx="160" cy="118" rx="90" ry="19" style="fill:var(--text)"/>
-                <ellipse cx="160" cy="120" rx="75" ry="12" fill="#6b4226"/>
-                <path d="M144 120c8-9 24-9 32 0-8 7-24 7-32 0z" fill="#f4e3c8"/>
-                <rect x="56" y="258" width="208" height="12" rx="6" style="fill:var(--text)" opacity=".85"/>
-            </svg>
-        </div>
-    </section>
-
-    <!-- Daily Special -->
-    <section id="special" class="container reveal">
-        <div class="special-banner">
-            <div class="special-text">
-                <span class="eyebrow" style="color:var(--accent)">عرض اليوم</span>
-                <h3>آيس لاتو بالكراميل المملح</h3>
-                <p style="margin-bottom: 1.5rem; opacity: 0.9;">مزيج مثالي من الإسبريسو الغني والحليب البارد مع لمسة من الكراميل المحمص المملح. متوفر بكميات محدودة طوال اليوم.</p>
-                <button class="btn btn-primary" onclick="alert('تمت إضافة العرض إلى الطلب التجريبي')">أضف للطلب</button>
-            </div>
-            <div class="special-img">
-                <svg viewBox="0 0 200 200">
-                    <circle cx="100" cy="100" r="90" fill="rgba(255,255,255,0.1)"/>
-                    <path d="M60 60h80v80a40 40 0 0 1-80 0z" fill="#fff" opacity="0.9"/>
-                    <path d="M140 80h10a20 20 0 0 1 0 40h-15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-                    <rect x="50" y="140" width="100" height="10" rx="5" fill="#fff" opacity="0.5"/>
-                </svg>
-            </div>
-        </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="container reveal">
-        <h2>قائمتنا</h2>
-        <div class="tabs">
-            <button class="tab-btn active" data-target="hot">ساخن</button>
-            <button class="tab-btn" data-target="cold">بارد</button>
-            <button class="tab-btn" data-target="bakery">مخبوزات</button>
-        </div>
-        <div class="menu-grid" id="menu-container">
-            <!-- Items injected via JS -->
-        </div>
-    </section>
-
-    <!-- Contact / Booking -->
-    <section id="contact" class="container reveal" style="max-width: 600px;">
-        <h2>احجز طاولتك</h2>
-        <p class="lead" style="margin-left: auto; margin-right: auto;">للاحتياجات الخاصة أو لضمان وجود مكان لك، يرجى ملء النموذج التالي.</p>
-        <form id="booking-form" onsubmit="handleBooking(event)">
-            <div class="form-group">
-                <label class="form-label" for="name">الاسم</label>
-                <input type="text" id="name" class="form-input" required placeholder="اسمك الكريم">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="phone">رقم الجوال</label>
-                <input type="tel" id="phone" class="form-input" required placeholder="05xxxxxxxx">
-            </div>
-            <div class="form-group">
-                <label class="form-label" for="guests">عدد الأشخاص</label>
-                <select id="guests" class="form-input">
-                    <option value="1">شخص واحد</option>
-                    <option value="2">شخصان</option>
-                    <option value="3">3 أشخاص</option>
-                    <option value="4">4+ أشخاص</option>
-                </select>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">تأكيد الحجز</button>
-        </form>
-    </section>
-
-    <!-- Modal -->
-    <div class="modal-overlay" id="product-modal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal()">×</button>
-            <div class="item-icon" id="modal-icon" style="margin: 0 auto 1rem;"></div>
-            <h3 class="modal-title" id="modal-title"></h3>
-            <div class="modal-price" id="modal-price"></div>
-            <p class="modal-desc" id="modal-desc"></p>
-            <div class="modal-actions">
-                <button class="btn btn-ghost" onclick="closeModal()">إغلاق</button>
-                <button class="btn btn-primary" onclick="addToOrder()">إضافة للطلب</button>
-            </div>
-        </div>
+<section id="special" class="container">
+  <div class="special-banner">
+    <div class="special-text">
+      <span class="eyebrow">اختيار مميز · محتوى تجريبي</span>
+      <h3>آيس لاتو بالكراميل المملح</h3>
+      <p>مزيج من الإسبريسو والحليب البارد مع لمسة من الكراميل المملح.</p>
+      <button class="btn btn-primary" id="special-add" type="button">أضف للطلب</button>
     </div>
+    <div class="special-img">
+      <svg viewBox="0 0 200 200" role="img" aria-label="رسم كوب قهوة"><circle cx="100" cy="100" r="90" fill="rgba(255,255,255,.1)"/><path d="M60 60h80v80a40 40 0 0 1-80 0z" fill="#fff" opacity=".9"/><path d="M140 80h10a20 20 0 0 1 0 40h-15" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="50" y="160" width="100" height="10" rx="5" fill="#fff" opacity=".5"/></svg>
+    </div>
+  </div>
+</section>
 
-    <footer>
-        <div class="container">
-            <div style="margin-bottom: 1rem;">
-                 <svg viewBox="0 0 48 48" style="width: 40px; height: 40px; fill: var(--accent);">
-                    <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm0 36c-8.84 0-16-7.16-16-16S15.16 8 24 8s16 7.16 16 16-7.16 16-16 16z" fill="none"/>
-                    <path d="M24 8c-6 0-10 6-10 12s4 12 10 12 10-6 10-12S30 8 24 8zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" fill="currentColor"/>
-                    <path d="M24 12v24M16 20l8-8 8 8" stroke="var(--bg)" stroke-width="2" fill="none" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <p>© 2023 محمصة البن الذهبي. جميع الحقوق محفوظة.</p>
-            <p style="font-size: 0.8rem; margin-top: 0.5rem;">صنع بواسطة Deployors</p>
-        </div>
-    </footer>
+<section id="menu" class="container">
+  <span class="eyebrow" style="text-align:center">الأصناف التالية تجريبية</span>
+  <h2>قائمتنا</h2>
+  <div class="tabs" aria-label="تصنيفات القائمة">
+    <button class="tab-btn active" type="button" data-target="hot" aria-pressed="true">ساخن</button>
+    <button class="tab-btn" type="button" data-target="cold" aria-pressed="false">بارد</button>
+    <button class="tab-btn" type="button" data-target="bakery" aria-pressed="false">مخبوزات</button>
+  </div>
+  <div class="menu-grid" id="menu-container"><p class="empty">تظهر أصناف القائمة عند تشغيل التفاعلات.</p></div>
+  <div class="order-box" id="order">
+    <h3>طلبك</h3>
+    <p id="order-count">لم تضف أصنافًا بعد.</p>
+    <ul class="order-list" id="order-list"></ul>
+    <a href="#contact" class="btn btn-ghost">تواصل معنا بشأن طلبك</a>
+  </div>
+</section>
 
-    <script>
-        // Data
-        const menuItems = [
-            { id: 1, cat: 'hot', name: 'إسبريسو دوبلي', price: '١٢ ر.س', desc: 'جرعة مركزة من الطاقة والنكهة، مستخلصة بدقة من حبوب أرابيكا المختارة بعناية.', icon: '☕' },
-            { id: 2, cat: 'hot', name: 'كابتشينو إيطالي', price: '١٨ ر.س', desc: 'توازن مثالي بين الإسبريسو الغني والحليب الرغوي الفاخر ومسحوق الكاكاو.', icon: '🥛' },
-            { id: 3, cat: 'hot', name: 'موكا شوكولاتة', price: '٢٠ ر.س', desc: 'مزيج ساحر من الشوكولاتة الفاخرة مع القهوة الساخنة، يذوب في الفم.', icon: '🍫' },
-            { id: 4, cat: 'cold', name: 'كولد برو ١٢ ساعة', price: '٢٢ ر.س', desc: 'قهوة مستخلصة على البارد لمدة ١٢ ساعة لنكهة ناعمة ومنعشة بدون مرارة.', icon: '🧊' },
-            { id: 5, cat: 'cold', name: 'آيس أمريكانو', price: '١٥ ر.س', desc: 'انتعاش الإسبريسو النقي مع الثلج والماء، خيار كلاسيكي لا يُقاوم.', icon: '🧊' },
-            { id: 6, cat: 'bakery', name: 'كرواسون زبدة', price: '١٠ ر.س', desc: 'مخبوز طازج كل صباح، طبقات هشة ومقرمشة من الداخل.', icon: '🥐' },
-            { id: 7, cat: 'bakery', name: 'بانيتوني', price: '١٤ ر.س', desc: 'حلوى إيطالية مجففة قليلاً، مثالية مع فنجان قهوة الصباح.', icon: '🍰' }
-        ];
+<section id="contact" class="container contact">
+  <h2>احجز طاولتك</h2>
+  <p class="lead">للاحتياجات الخاصة أو لطلب حجز، يرجى ملء النموذج التالي.</p>
+  <form id="booking-form">
+    <div class="form-group"><label class="form-label" for="name">الاسم</label><input type="text" id="name" class="form-input" required autocomplete="name"></div>
+    <div class="form-group"><label class="form-label" for="phone">رقم الجوال</label><input type="tel" id="phone" class="form-input" required autocomplete="tel"></div>
+    <div class="form-group"><label class="form-label" for="guests">عدد الأشخاص</label><select id="guests" class="form-input"><option value="1">شخص واحد</option><option value="2">شخصان</option><option value="3">ثلاثة أشخاص</option><option value="4+">أربعة أشخاص أو أكثر</option></select></div>
+    <button type="submit" class="btn btn-primary full">إرسال طلب الحجز</button>
+    <p class="form-message" id="booking-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
 
-        // Render Menu
-        function renderMenu(category) {
-            const container = document.getElementById('menu-container');
-            container.innerHTML = '';
-            
-            const filtered = menuItems.filter(item => item.cat === category);
-            
-            filtered.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'card menu-item';
-                div.onclick = () => openModal(item);
-                div.innerHTML = `
-                    <div class="item-icon">${item.icon}</div>
-                    <div class="item-header">
-                        <span class="item-name">${item.name}</span>
-                        <span class="item-price">${item.price}</span>
-                    </div>
-                    <p class="item-desc">${item.desc.substring(0, 50)}...</p>
-                    <div class="view-details">عرض التفاصيل ←</div>
-                `;
-                container.appendChild(div);
-            });
-        }
+<dialog id="product-modal" aria-labelledby="modal-title">
+  <div class="modal-top"><div class="item-icon" id="modal-icon"></div><button class="close-modal" type="button" id="close-modal" aria-label="إغلاق">×</button></div>
+  <h3 class="modal-title" id="modal-title"></h3>
+  <div class="modal-price">السعر يحدد لاحقًا</div>
+  <p class="modal-desc" id="modal-desc"></p>
+  <div class="modal-actions"><button class="btn btn-ghost" type="button" id="cancel-modal">إغلاق</button><button class="btn btn-primary" type="button" id="add-order">إضافة للطلب</button></div>
+</dialog>
 
-        // Tabs Logic
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderMenu(btn.dataset.target);
-            });
-        });
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <a href="#home" class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-6 0-10 6-10 12s4 12 10 12 10-6 10-12S30 8 24 8zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z" fill="currentColor"/><path d="M24 12v24M16 20l8-8 8 8" stroke="#fbf6ee" stroke-width="2" fill="none" stroke-linecap="round"/></svg>البن الذهبي</a>
+      <p>قهوة تبدأ من الحبة الأولى.</p>
+      <p>حقوق الموقع محفوظة لمحمصة البن الذهبي.</p>
+    </div>
+    <div><strong>استكشف الموقع</strong><div class="footer-links"><a href="#home">الرئيسية</a><a href="#menu">القائمة</a><a href="#special">المميز</a><a href="#contact">تواصل معنا</a></div></div>
+  </div>
+</footer>
 
-        // Initial Render
-        renderMenu('hot');
+<script>
+document.documentElement.classList.add('js');
+try {
+  const toggle=document.getElementById('nav-toggle'),nav=document.getElementById('site-nav');
+  if(toggle&&nav){
+    const mobile=window.matchMedia('(max-width: 768px)');
+    function syncNav(){nav.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!mobile.matches));}
+    syncNav();
+    if(mobile.addEventListener)mobile.addEventListener('change',syncNav);
+    toggle.addEventListener('click',()=>{nav.hidden=!nav.hidden;toggle.setAttribute('aria-expanded',String(!nav.hidden));});
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){nav.hidden=true;toggle.setAttribute('aria-expanded','false');}}));
+  }
+} catch(e) {}
 
-        // Scroll Reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('in');
-            });
-        }, { threshold: 0.1 });
+const menuItems=[
+  {cat:'hot',name:'إسبريسو دوبلي',desc:'جرعة مركزة من القهوة مستخلصة من حبوب البن.'},
+  {cat:'hot',name:'كابتشينو إيطالي',desc:'إسبريسو مع الحليب ورغوة ناعمة.'},
+  {cat:'hot',name:'موكا شوكولاتة',desc:'مزيج من الشوكولاتة والقهوة الساخنة.'},
+  {cat:'cold',name:'كولد برو',desc:'قهوة مستخلصة على البارد لنكهة ناعمة ومنعشة.'},
+  {cat:'cold',name:'آيس أمريكانو',desc:'إسبريسو مع الثلج والماء لخيار منعش.'},
+  {cat:'bakery',name:'كرواسون زبدة',desc:'مخبوزات بطبقات هشة بنكهة الزبدة.'},
+  {cat:'bakery',name:'بانيتوني',desc:'حلوى إيطالية مناسبة مع فنجان القهوة.'}
+];
+const cup='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a6.5 6.5 0 0 1-13 0V8ZM17 9h2a2.5 2.5 0 0 1 0 5h-2M3 21h16M8 5V3m5 2V3"/></svg>';
+const order=[];
+let currentItem=null;
+try {
+  const container=document.getElementById('menu-container'),modal=document.getElementById('product-modal');
+  function openItem(item){
+    if(!modal)return;
+    currentItem=item;
+    document.getElementById('modal-title').textContent=item.name;
+    document.getElementById('modal-desc').textContent=item.desc;
+    document.getElementById('modal-icon').innerHTML=cup;
+    if(typeof modal.showModal==='function')modal.showModal();
+  }
+  function renderMenu(cat){
+    if(!container)return;
+    container.replaceChildren();
+    const items=menuItems.filter(item=>item.cat===cat);
+    if(!items.length){const p=document.createElement('p');p.className='empty';p.textContent='لا توجد أصناف في هذا التصنيف حاليًا.';container.appendChild(p);return;}
+    items.forEach(item=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='menu-item';
+      button.innerHTML='<span class="item-icon">'+cup+'</span><span class="item-name"></span><span class="item-price">السعر يحدد لاحقًا</span><span class="item-desc"></span><span class="view-details">عرض التفاصيل ←</span>';
+      button.querySelector('.item-name').textContent=item.name;
+      button.querySelector('.item-desc').textContent=item.desc;
+      button.addEventListener('click',()=>openItem(item));
+      container.appendChild(button);
+    });
+  }
+  function renderOrder(){
+    const list=document.getElementById('order-list'),count=document.getElementById('order-count');
+    if(!list||!count)return;
+    list.replaceChildren();
+    count.textContent=order.length?'عدد القطع: '+order.length.toLocaleString('ar'):'لم تضف أصنافًا بعد.';
+    order.forEach((name,index)=>{
+      const li=document.createElement('li'),button=document.createElement('button');
+      li.appendChild(document.createTextNode(name));button.type='button';button.className='remove';button.textContent='إزالة';button.setAttribute('aria-label','إزالة '+name);
+      button.addEventListener('click',()=>{order.splice(index,1);renderOrder();});
+      li.appendChild(button);list.appendChild(li);
+    });
+  }
+  document.querySelectorAll('.tab-btn').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+    button.classList.add('active');button.setAttribute('aria-pressed','true');renderMenu(button.dataset.target);
+  }));
+  ['close-modal','cancel-modal'].forEach(id=>{const button=document.getElementById(id);if(button&&modal)button.addEventListener('click',()=>modal.close());});
+  const add=document.getElementById('add-order');
+  if(add&&modal)add.addEventListener('click',()=>{if(currentItem){order.push(currentItem.name);renderOrder();modal.close();document.getElementById('order').scrollIntoView({behavior:'smooth',block:'center'});}});
+  const special=document.getElementById('special-add');
+  if(special)special.addEventListener('click',()=>{order.push('آيس لاتو بالكراميل المملح');renderOrder();document.getElementById('order').scrollIntoView({behavior:'smooth',block:'center'});});
+  if(modal)modal.addEventListener('click',event=>{if(event.target===modal)modal.close();});
+  renderMenu('hot');
+} catch(e) {}
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // Modal Logic
-        const modal = document.getElementById('product-modal');
-        let currentItem = null;
-
-        function openModal(item) {
-            currentItem = item;
-            document.getElementById('modal-title').innerText = item.name;
-            document.getElementById('modal-price').innerText = item.price;
-            document.getElementById('modal-desc').innerText = item.desc;
-            document.getElementById('modal-icon').innerText = item.icon;
-            modal.classList.add('active');
-        }
-
-        function closeModal() {
-            modal.classList.remove('active');
-        }
-
-        function addToOrder() {
-            if(currentItem) {
-                alert(`تمت إضافة "${currentItem.name}" إلى طلبك!`);
-                closeModal();
-            }
-        }
-
-        // Close modal on outside click
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-
-        // Form Handling
-        async function handleBooking(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('button');
-            const originalText = btn.innerText;
-            btn.disabled = true;
-            btn.innerText = 'جاري الحجز...';
-
-            try {
-                const name = document.getElementById('name').value;
-                const phone = document.getElementById('phone').value;
-                const guests = document.getElementById('guests').value;
-
-                // Using Deployors API for saving data
-                await Deployors.save("bookings", {
-                    name: name,
-                    phone: phone,
-                    guests: guests,
-                    date: new Date().toISOString()
-                });
-
-                alert('تم استلام طلب الحجز بنجاح! سنتواصل معك قريباً.');
-                e.target.reset();
-            } catch (err) {
-                alert('حدث خطأ أثناء الحجز: ' + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.innerText = originalText;
-            }
-        }
-    </script>
+try {
+  const form=document.getElementById('booking-form'),message=document.getElementById('booking-message');
+  if(form&&message)form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const button=form.querySelector('button[type="submit"]');
+    if(button)button.disabled=true;
+    message.textContent='جارٍ إرسال طلب الحجز...';
+    try{
+      await Deployors.save('bookings',{name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim(),guests:document.getElementById('guests').value});
+      message.textContent='تم استلام طلب الحجز بنجاح.';
+      form.reset();
+    }catch(err){message.textContent=err.message;}
+    finally{if(button)button.disabled=false;}
+  });
+} catch(e) {}
+</script>
 </body>
 </html>
